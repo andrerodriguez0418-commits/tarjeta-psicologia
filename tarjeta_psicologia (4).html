@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Andrea Rodríguez - Psicóloga</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', serif;
+            background: #2a2a2a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            max-width: 1100px;
+        }
+        
+        .card {
+            background: #1a1a1a;
+            width: 100%;
+            max-width: 500px;
+            padding: 60px 50px;
+            position: relative;
+            border: 2px solid #d4af37;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+        
+        /* Decoración de hojas */
+        .leaf-decoration {
+            position: absolute;
+            opacity: 0.25;
+        }
+        
+        .leaf-top {
+            top: 20px;
+            right: 20px;
+            width: 100px;
+            height: 100px;
+        }
+        
+        .leaf-bottom {
+            bottom: 20px;
+            left: 20px;
+            width: 100px;
+            height: 100px;
+            transform: rotate(180deg);
+        }
+        
+        .content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Decoración de esquinas */
+        .corner-decoration {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border: 1px solid #d4af37;
+        }
+        
+        .corner-tl {
+            top: 15px;
+            left: 15px;
+            border-right: none;
+            border-bottom: none;
+        }
+        
+        .corner-br {
+            bottom: 15px;
+            right: 15px;
+            border-left: none;
+            border-top: none;
+        }
+        
+        /* PÁGINA 1 - Presentación */
+        .logo-circle {
+            width: 100px;
+            height: 100px;
+            border: 2.5px solid #d4af37;
+            border-radius: 50%;
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .logo-circle::before {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            border: 1.5px solid #d4af37;
+            border-radius: 50%;
+        }
+        
+        .initials {
+            font-size: 42px;
+            color: #d4af37;
+            font-weight: bold;
+            font-family: 'Arial', sans-serif;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .name {
+            font-size: 36px;
+            color: #f5f5f5;
+            margin-bottom: 8px;
+            letter-spacing: 3px;
+            font-weight: 300;
+            text-align: center;
+        }
+        
+        .title {
+            font-size: 14px;
+            color: #d4af37;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            font-family: 'Arial', sans-serif;
+            font-weight: 300;
+            text-align: center;
+        }
+        
+        .divider {
+            width: 100px;
+            height: 1px;
+            background: #d4af37;
+            margin: 35px auto;
+        }
+        
+        .section-title {
+            font-size: 12px;
+            color: #d4af37;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-align: center;
+            margin-bottom: 20px;
+            font-family: 'Arial', sans-serif;
+            font-weight: 300;
+        }
+        
+        .mission-box {
+            background: rgba(212, 175, 55, 0.05);
+            padding: 25px;
+            border-left: 2px solid #d4af37;
+            margin-bottom: 35px;
+        }
+        
+        .mission-text {
+            font-size: 15px;
+            color: #c0c0c0;
+            line-height: 1.9;
+            font-style: italic;
+            text-align: center;
+        }
+        
+        .approach-list {
+            list-style: none;
+            margin-bottom: 35px;
+        }
+        
+        .approach-list li {
+            color: #f5f5f5;
+            font-size: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid #2a2a2a;
+            font-weight: 300;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .approach-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .bullet {
+            color: #d4af37;
+            font-size: 12px;
+        }
+        
+        .contact-info {
+            text-align: center;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            color: #f5f5f5;
+            font-size: 17px;
+            margin: 15px 0;
+            font-weight: 300;
+        }
+        
+        .contact-icon {
+            color: #d4af37;
+            font-size: 20px;
+        }
+        
+        .phone {
+            font-size: 22px;
+            letter-spacing: 1px;
+        }
+        
+        /* PÁGINA 2 - Con foto y servicios */
+        .photo-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .photo-frame {
+            width: 180px;
+            height: 180px;
+            border: 3px solid #d4af37;
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            overflow: hidden;
+            background: #2a2a2a;
+            position: relative;
+        }
+        
+        .photo-frame::after {
+            content: 'Tu foto aquí';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #666;
+            font-size: 13px;
+            text-align: center;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        .name-2 {
+            font-size: 30px;
+            color: #f5f5f5;
+            margin-bottom: 5px;
+            letter-spacing: 2px;
+            font-weight: 300;
+        }
+        
+        .tagline {
+            font-size: 13px;
+            color: #c0c0c0;
+            font-style: italic;
+            margin-top: 8px;
+        }
+        
+        .services-grid {
+            display: grid;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+        
+        .service-box {
+            background: rgba(212, 175, 55, 0.05);
+            padding: 15px 20px;
+            border-left: 2px solid #d4af37;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .service-icon {
+            font-size: 20px;
+        }
+        
+        .service-text {
+            color: #f5f5f5;
+            font-size: 14px;
+            font-weight: 300;
+        }
+        
+        .cta-box {
+            background: rgba(212, 175, 55, 0.1);
+            padding: 25px;
+            text-align: center;
+            border: 1px solid #d4af37;
+        }
+        
+        .cta-title {
+            font-size: 13px;
+            color: #d4af37;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        .cta-text {
+            font-size: 14px;
+            color: #c0c0c0;
+            margin-bottom: 12px;
+        }
+        
+        .phone-large {
+            font-size: 24px;
+            color: #f5f5f5;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+        
+        .location {
+            font-size: 13px;
+            color: #888;
+            margin-top: 10px;
+        }
+        
+        @media (max-width: 1100px) {
+            .cards-container {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .card {
+                padding: 50px 35px;
+            }
+            
+            .name,
+            .name-2 {
+                font-size: 28px;
+            }
+            
+            .photo-frame {
+                width: 160px;
+                height: 160px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cards-container">
+        <!-- PÁGINA 1 - Presentación y Enfoque -->
+        <div class="card">
+            <div class="corner-decoration corner-tl"></div>
+            <div class="corner-decoration corner-br"></div>
+            
+            <svg class="leaf-decoration leaf-top" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 80 Q30 60, 50 50 Q70 40, 80 20" stroke="#d4af37" stroke-width="1.5" fill="none"/>
+                <ellipse cx="25" cy="70" rx="9" ry="16" fill="#d4af37" transform="rotate(-30 25 70)"/>
+                <ellipse cx="40" cy="55" rx="7" ry="13" fill="#d4af37" transform="rotate(-20 40 55)"/>
+                <ellipse cx="60" cy="45" rx="7" ry="13" fill="#d4af37" transform="rotate(20 60 45)"/>
+                <ellipse cx="75" cy="30" rx="9" ry="16" fill="#d4af37" transform="rotate(30 75 30)"/>
+            </svg>
+            
+            <svg class="leaf-decoration leaf-bottom" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 80 Q30 60, 50 50 Q70 40, 80 20" stroke="#d4af37" stroke-width="1.5" fill="none"/>
+                <ellipse cx="25" cy="70" rx="9" ry="16" fill="#d4af37" transform="rotate(-30 25 70)"/>
+                <ellipse cx="40" cy="55" rx="7" ry="13" fill="#d4af37" transform="rotate(-20 40 55)"/>
+                <ellipse cx="60" cy="45" rx="7" ry="13" fill="#d4af37" transform="rotate(20 60 45)"/>
+                <ellipse cx="75" cy="30" rx="9" ry="16" fill="#d4af37" transform="rotate(30 75 30)"/>
+            </svg>
+            
+            <div class="content">
+                <div class="logo-circle">
+                    <span class="initials">AR</span>
+                </div>
+                <div class="name">ANDREA RODRÍGUEZ</div>
+                <div class="title">PSICÓLOGA</div>
+                
+                <div class="divider"></div>
+                
+                <div class="section-title">MI MISIÓN</div>
+                <div class="mission-box">
+                    <div class="mission-text">
+                        "Creo que cada persona tiene la capacidad de sanar y crecer. Mi misión es guiarte con comprensión y empatía, ayudándote a encontrar paz y equilibrio en tu vida."
+                    </div>
+                </div>
+                
+                <div class="section-title">MI ENFOQUE</div>
+                <ul class="approach-list">
+                    <li><span class="bullet">◆</span> Terapia basada en empatía y respeto</li>
+                    <li><span class="bullet">◆</span> Espacio seguro y confidencial</li>
+                    <li><span class="bullet">◆</span> Atención personalizada a tus necesidades</li>
+                    <li><span class="bullet">◆</span> Acompañamiento en tu proceso de crecimiento</li>
+                </ul>
+                
+                <div class="divider"></div>
+                
+                <div class="contact-info">
+                    <div class="section-title">CONTACTO</div>
+                    <div class="contact-item phone">
+                        <span class="contact-icon">📱</span>
+                        <span>311 740 5690</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📍</span>
+                        <span>Bello, Antioquia</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- PÁGINA 2 - Con foto y servicios -->
+        <div class="card">
+            <div class="corner-decoration corner-tl"></div>
+            <div class="corner-decoration corner-br"></div>
+            
+            <svg class="leaf-decoration leaf-top" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 80 Q30 60, 50 50 Q70 40, 80 20" stroke="#d4af37" stroke-width="1.5" fill="none"/>
+                <ellipse cx="25" cy="70" rx="9" ry="16" fill="#d4af37" transform="rotate(-30 25 70)"/>
+                <ellipse cx="40" cy="55" rx="7" ry="13" fill="#d4af37" transform="rotate(-20 40 55)"/>
+                <ellipse cx="60" cy="45" rx="7" ry="13" fill="#d4af37" transform="rotate(20 60 45)"/>
+                <ellipse cx="75" cy="30" rx="9" ry="16" fill="#d4af37" transform="rotate(30 75 30)"/>
+            </svg>
+            
+            <svg class="leaf-decoration leaf-bottom" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 80 Q30 60, 50 50 Q70 40, 80 20" stroke="#d4af37" stroke-width="1.5" fill="none"/>
+                <ellipse cx="25" cy="70" rx="9" ry="16" fill="#d4af37" transform="rotate(-30 25 70)"/>
+                <ellipse cx="40" cy="55" rx="7" ry="13" fill="#d4af37" transform="rotate(-20 40 55)"/>
+                <ellipse cx="60" cy="45" rx="7" ry="13" fill="#d4af37" transform="rotate(20 60 45)"/>
+                <ellipse cx="75" cy="30" rx="9" ry="16" fill="#d4af37" transform="rotate(30 75 30)"/>
+            </svg>
+            
+            <div class="content">
+                <div class="photo-header">
+                    <div class="photo-frame"></div>
+                    <div class="name-2">ANDREA RODRÍGUEZ</div>
+                    <div class="title">PSICÓLOGA</div>
+                    <div class="tagline">"Sanando corazones paso a paso"</div>
+                </div>
+                
+                <div class="divider"></div>
+                
+                <div class="section-title">SERVICIOS</div>
+                <div class="services-grid">
+                    <div class="service-box">
+                        <span class="service-icon">💭</span>
+                        <span class="service-text">Terapia Individual, Pareja y Familiar</span>
+                    </div>
+                    <div class="service-box">
+                        <span class="service-icon">🧒</span>
+                        <span class="service-text">Niños, Adolescentes y Adultos</span>
+                    </div>
+                    <div class="service-box">
+                        <span class="service-icon">🌿</span>
+                        <span class="service-text">Ansiedad, Duelo y Autoestima</span>
+                    </div>
+                    <div class="service-box">
+                        <span class="service-icon">💼</span>
+                        <span class="service-text">Orientación Laboral y CV's</span>
+                    </div>
+                </div>
+                
+                <div class="divider"></div>
+                
+                <div class="cta-box">
+                    <div class="cta-title">¿Necesitas Ayuda?</div>
+                    <div class="cta-text">Agenda tu consulta hoy</div>
+                    <div class="phone-large">311 740 5690</div>
+                    <div class="location">Bello, Antioquia • Online y Presencial</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
